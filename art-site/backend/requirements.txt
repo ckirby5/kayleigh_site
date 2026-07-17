@@ -1,0 +1,13 @@
+fastapi
+uvicorn[standard]
+sqlmodel
+alembic
+psycopg[binary]
+apscheduler
+httpx
+python-jose[cryptography]
+passlib[bcrypt]
+stripe
+pydantic-settings
+cloudinary
+python-multipart

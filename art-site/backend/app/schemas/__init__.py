@@ -1,0 +1,1 @@
+from .artwork import ArtworkBase, ArtworkCreate
