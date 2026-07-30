@@ -13,6 +13,14 @@ class ArtworkBase(BaseModel):
 class ArtworkCreate(ArtworkBase):
     pass  # nothing extra — client sends exactly the base fields
 
+class ArtworkUpdate(BaseModel):
+    title: Optional[str] = None
+    description: Optional[str] = None
+    image_url: Optional[str] = None
+    price_cents: Optional[int] = None
+    commission_open: Optional[bool] = None
+    tags: Optional[List[str]] = None
+
 class ArtworkRead(ArtworkBase):
     id: int
     created_at: datetime
