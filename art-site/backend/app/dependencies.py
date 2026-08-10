@@ -1,9 +1,8 @@
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from fastapi import Depends, HTTPException, status
-from pydantic_settings import BaseSettings, SettingsConfigDict
+from app.config import settings
 from jose import jwt, JWTError
 
-settings = BaseSettings()
 
 def require_admin(credentials: HTTPAuthorizationCredentials = Depends(HTTPBearer())):
 

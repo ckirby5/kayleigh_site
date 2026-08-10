@@ -3,19 +3,19 @@ from sqlmodel import Session, select
 from app.db import get_session
 from app.models import CommissionRequest
 from app.schemas import CommissionRequestCreate, CommissionRequestStatusUpdate
+from app.dependencies import require_admin
 
-
-router = APIRouter(prefix="/api/commission", tags=["commissions"])
+router = APIRouter(prefix="/api/commissions", tags=["commissions"])
 
 @router.get("")
-def get_commissions(session: Session = Depends(get_session)):
+def get_commissions(session: Session = Depends(get_session), _: bool = Depends(require_admin)):
     # Logic to retrieve commission requests from the database
     statement = select(CommissionRequest)
     commissions = session.exec(statement).all()
     return commissions
 
 @router.get("/{commission_id}")
-def get_commission(commission_id: int, session: Session = Depends(get_session)):
+def get_commission(commission_id: int, session: Session = Depends(get_session), _: bool = Depends(require_admin)):
     # Logic to retrieve a specific commission request by ID
     commission = session.get(CommissionRequest, commission_id)
     if not commission:
@@ -32,7 +32,7 @@ def create_commission(commission: CommissionRequestCreate, session: Session = De
     return db_commission
 
 @router.patch("/{commission_id}")
-def update_commission_status(commission_id: int, status_update: CommissionRequestStatusUpdate, session: Session = Depends(get_session)):
+def update_commission_status(commission_id: int, status_update: CommissionRequestStatusUpdate, session: Session = Depends(get_session), _: bool = Depends(require_admin)):
     # Logic to update the status of an existing commission request in the database
     db_commission = session.get(CommissionRequest, commission_id)
     if not db_commission:
@@ -43,7 +43,7 @@ def update_commission_status(commission_id: int, status_update: CommissionReques
     return db_commission
 
 @router.delete("/{commission_id}")
-def delete_commission(commission_id: int, session: Session = Depends(get_session)):
+def delete_commission(commission_id: int, session: Session = Depends(get_session), _: bool = Depends(require_admin)):
     # Logic to delete a commission request from the database
     db_commission = session.get(CommissionRequest, commission_id)
     if not db_commission:

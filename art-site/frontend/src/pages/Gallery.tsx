@@ -13,7 +13,8 @@ export default function Gallery() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch("/api/artwork")
+    console.log("Gallery useEffect firing");
+    fetch("/api/artwork", { cache: "no-store" })
       .then((res) => res.json())
       .then(setArtwork)
       .finally(() => setLoading(false));

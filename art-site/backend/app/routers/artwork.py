@@ -3,6 +3,7 @@ from sqlmodel import Session, select
 from app.db import get_session
 from app.models import Artwork
 from app.schemas import ArtworkCreate, ArtworkUpdate
+from app.dependencies import require_admin
 
 router = APIRouter(prefix="/api/artwork", tags=["artworks"])
 
@@ -22,7 +23,7 @@ def get_artwork(artwork_id: int, session: Session = Depends(get_session)):
     return artwork
 
 @router.post("")
-def create_artwork(artwork: ArtworkCreate, session: Session = Depends(get_session)):
+def create_artwork(artwork: ArtworkCreate, session: Session = Depends(get_session), _: bool = Depends(require_admin)):
     # Logic to create a new artwork in the database
     db_artwork = Artwork(**artwork.model_dump())
     session.add(db_artwork)
@@ -31,7 +32,7 @@ def create_artwork(artwork: ArtworkCreate, session: Session = Depends(get_sessio
     return db_artwork
 
 @router.patch("/{artwork_id}")
-def update_artwork(artwork_id: int, artwork: ArtworkUpdate, session: Session = Depends(get_session)):
+def update_artwork(artwork_id: int, artwork: ArtworkUpdate, session: Session = Depends(get_session), _: bool = Depends(require_admin)):
     # Logic to update an existing artwork in the database
     db_artwork = session.get(Artwork, artwork_id)
     if not db_artwork:
@@ -43,7 +44,7 @@ def update_artwork(artwork_id: int, artwork: ArtworkUpdate, session: Session = D
     return db_artwork
 
 @router.delete("/{artwork_id}")
-def delete_artwork(artwork_id: int, session: Session = Depends(get_session)):
+def delete_artwork(artwork_id: int, session: Session = Depends(get_session), _: bool = Depends(require_admin)):
     # Logic to delete an artwork from the database
     db_artwork = session.get(Artwork, artwork_id)
     if not db_artwork:

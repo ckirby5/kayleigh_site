@@ -6,7 +6,7 @@ psycopg[binary]
 apscheduler
 httpx
 python-jose[cryptography]
-passlib[bcrypt]
+bcrypt
 stripe
 pydantic-settings
 cloudinary
