@@ -1,0 +1,26 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600&display=swap');
+
+:root {
+  --color-bg: #0f1b2d;
+  --color-surface: #16273f;
+  --color-primary: #4fb0c6;
+  --color-secondary: #7c8fd4;
+  --color-accent: #f2a0a0;
+  --color-text: #eaf2f5;
+  --color-text-muted: #9fb3c8;
+  --color-star: #ffe9a8;
+
+  --font-heading: 'Caveat', cursive;
+  --font-body: 'Inter', sans-serif;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  margin: 0;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+}
