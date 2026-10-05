@@ -10,7 +10,7 @@ router = APIRouter(prefix="/api/commissions", tags=["commissions"])
 @router.get("")
 def get_commissions(session: Session = Depends(get_session), _: bool = Depends(require_admin)):
     # Logic to retrieve commission requests from the database
-    statement = select(CommissionRequest)
+    statement = select(CommissionRequest).order_by(CommissionRequest.created_at.desc())
     commissions = session.exec(statement).all()
     return commissions
 

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { ACCESS_TOKEN_KEY } from "../../utils/tokenConst";
 
 export default function Login() {
   const [password, setPassword] = useState("");
@@ -24,7 +25,7 @@ export default function Login() {
                 return res.json();
         })
             .then((data) => {
-                localStorage.setItem("access_token", data.access_token);
+                localStorage.setItem(ACCESS_TOKEN_KEY, data.access_token);
                 navigate("/admin");
         })
             .catch((err) => {

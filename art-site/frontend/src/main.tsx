@@ -1,13 +1,16 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
-import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Home from "./pages/Home";
 import Gallery from "./pages/Gallery";
 import Login from "./pages/admin/Login";
+import RequireAuth from "./components/RequireAuth";
 import UploadArtwork from "./pages/UploadArtwork";
 import Commission from "./pages/Commission";
 import "./theme.css";
 import Layout from "./Layout";
+import CommissionsDashboard from "./pages/admin/CommissionsDashboard";
+import AdminLanding from "./pages/admin/AdminLanding";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
@@ -17,9 +20,12 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
           <Route path="/" element={<Home />} />
           <Route path="/gallery" element={<Gallery />} />
           <Route path="/login" element={<Login />} />
-          <Route path="/admin" element={<div><Link to="/admin/upload">Upload Artwork</Link></div>} />
-          <Route path="/admin/upload" element={<UploadArtwork />} />
           <Route path="/commission" element={<Commission />} />
+          <Route element={<RequireAuth />}>
+            <Route path="/admin" element={<AdminLanding />} />
+            <Route path="/admin/upload" element={<UploadArtwork />} />
+            <Route path="/admin/commissions" element={<CommissionsDashboard />} />
+          </Route>
         </Route>
       </Routes>
     </BrowserRouter>

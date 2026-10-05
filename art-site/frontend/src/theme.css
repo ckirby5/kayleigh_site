@@ -24,3 +24,18 @@ body {
 h1, h2, h3 {
   font-family: var(--font-heading);
 }
+
+.error-message {
+  color: var(--color-accent);
+}
+
+
+.comm-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
