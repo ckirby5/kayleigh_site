@@ -11,6 +11,7 @@ import "./theme.css";
 import Layout from "./Layout";
 import CommissionsDashboard from "./pages/admin/CommissionsDashboard";
 import AdminLanding from "./pages/admin/AdminLanding";
+import ArtworksDashboard from "./pages/admin/ArtworksDashboard";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
@@ -25,6 +26,7 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
             <Route path="/admin" element={<AdminLanding />} />
             <Route path="/admin/upload" element={<UploadArtwork />} />
             <Route path="/admin/commissions" element={<CommissionsDashboard />} />
+            <Route path="/admin/artwork" element={<ArtworksDashboard />} />
           </Route>
         </Route>
       </Routes>

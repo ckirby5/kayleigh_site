@@ -10,7 +10,7 @@ router = APIRouter(prefix="/api/artwork", tags=["artworks"])
 @router.get("")
 def get_artworks(session: Session = Depends(get_session)):
     # Logic to retrieve artworks from the database
-    statement = select(Artwork)
+    statement = select(Artwork).order_by(Artwork.created_at.desc())
     artworks = session.exec(statement).all()
     return artworks
 

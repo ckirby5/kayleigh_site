@@ -14,7 +14,7 @@ export default function UploadArtwork() {
     const [isUploading, setIsUploading] = useState(false);
     const [priceError, setPriceError] = useState("");
 
-    const price_cents = price ? Math.round(parseFloat(price) * 100) : 0;
+    const price_cents = price ? Math.round(parseFloat(price) * 100) : null;
 
     function handlePriceBlur() {
         if (price && Number.isNaN(price_cents)) {
@@ -26,6 +26,10 @@ export default function UploadArtwork() {
 
     async function handleSubmit(e: React.FormEvent) {
         e.preventDefault();
+        if (price && Number.isNaN(price_cents)) {
+            setPriceError("Please enter a valid number for the price.");
+            return;
+        }
         setError("");
         setIsUploading(true);
 
@@ -84,7 +88,7 @@ export default function UploadArtwork() {
                 <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Title"/>
                 <textarea value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Description"/>
                 <input value={price} onChange={(e) => setPrice(e.target.value)} onBlur={handlePriceBlur} placeholder="Price"/>
-                {priceError && <p style={{ color: "red" }}>{priceError}</p>}
+                {priceError && <p className="error-message">{priceError}</p>}
                 <input value={tags} onChange={(e) => setTags(e.target.value)} placeholder="Tags (comma-separated)"/>
                 <label>
                     <input type="checkbox" checked={commissionOpen} onChange={(e) => setCommissionOpen(e.target.checked)} />
@@ -94,7 +98,7 @@ export default function UploadArtwork() {
                 <button type="submit" disabled={isUploading}>
                     Upload Artwork
                 </button>
-                {error && <p style={{ color: "red" }}>{error}</p>}
+                {error && <p className="error-message">{error}</p>}
             </form>
         </div>
     )
