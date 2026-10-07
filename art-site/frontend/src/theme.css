@@ -29,7 +29,6 @@ h1, h2, h3 {
   color: var(--color-accent);
 }
 
-
 .comm-container {
     max-width: 800px;
     margin: 0 auto;
@@ -39,3 +38,119 @@ h1, h2, h3 {
     gap: 16px;
 }
 
+.artworks-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 16px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+.add-artwork-link {
+    grid-column: 1 / -1;
+    justify-self: start;
+    color: var(--color-primary);
+}
+
+.btn-danger-outline,
+.btn-danger,
+.btn-secondary,
+.btn-primary {
+    border-radius: 4px;
+    padding: 4px 12px;
+    cursor: pointer;
+}
+
+.btn-danger-outline {
+    background: transparent;
+    color: var(--color-accent);
+    border: 1px solid var(--color-accent);
+}
+
+.btn-danger-outline:hover {
+    background: var(--color-accent);
+    color: var(--color-bg);
+}
+
+.btn-danger {
+    background: var(--color-accent);
+    color: var(--color-bg);
+    border: 1px solid var(--color-accent);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--color-text);
+    border: 1px solid var(--color-secondary);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+input:not([type="checkbox"]):not([type="file"]),
+textarea {
+    width: 100%;
+    box-sizing: border-box;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    border: 1px solid var(--color-secondary);
+    border-radius: 4px;
+    padding: 8px;
+    font-family: var(--font-body);
+}
+
+input:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--color-primary);
+}
+
+.btn-primary {
+    background: var(--color-primary);
+    color: var(--color-bg);
+    border: 1px solid var(--color-primary);
+}
+
+.form-container {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+input[type="file"]::file-selector-button {
+    background: var(--color-surface);
+    color: var(--color-text);
+    border: 1px solid var(--color-secondary);
+    border-radius: 4px;
+    padding: 4px 12px;
+    margin-right: 8px;
+    cursor: pointer;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.field > span {
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+}
+
+.checkbox-field {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.form-container .btn-primary {
+    padding: 10px 16px;
+    font-size: 1rem;
+}

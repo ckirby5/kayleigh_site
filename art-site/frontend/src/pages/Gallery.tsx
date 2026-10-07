@@ -1,12 +1,5 @@
 import { useEffect, useState } from "react";
-
-type Artwork = {
-  id: number;
-  title: string;
-  description?: string;
-  image_url: string;
-  price_cents?: number;
-};
+import type { Artwork } from "../types/artwork"
 
 export default function Gallery() {
   const [artwork, setArtwork] = useState<Artwork[]>([]);

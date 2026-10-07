@@ -35,7 +35,7 @@ export default function Login() {
     return (
         <div>
             <h2>Login</h2>
-            <form onSubmit={handleSubmit}>
+            <form className="form-container" onSubmit={handleSubmit}>
                 <div>
                     <label htmlFor="password">Password:</label>
                     <input
@@ -45,8 +45,8 @@ export default function Login() {
                         onChange={(e) => setPassword(e.target.value)}
                     />
                 </div>
-                {error && <p style={{ color: "red" }}>{error}</p>}
-                <button type="submit">Login</button>
+                {error && <p className="error-message">{error}</p>}
+                <button className="btn-primary" type="submit">Login</button>
             </form>
         </div>
     );

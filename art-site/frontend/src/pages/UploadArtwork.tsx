@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { authFetch } from "../utils/authFetch";
 import { useNavigate } from "react-router-dom";
+import { parsePrice } from "../utils/price";
 
 export default function UploadArtwork() {
     const [title, setTitle] = useState("");
@@ -14,8 +15,8 @@ export default function UploadArtwork() {
     const [isUploading, setIsUploading] = useState(false);
     const [priceError, setPriceError] = useState("");
 
-    const price_cents = price ? Math.round(parseFloat(price) * 100) : null;
-
+    const price_cents = parsePrice(price);
+    
     function handlePriceBlur() {
         if (price && Number.isNaN(price_cents)) {
             setPriceError("Please enter a valid number for the price.");
@@ -84,19 +85,19 @@ export default function UploadArtwork() {
 
     return (
         <div>
-            <form onSubmit={handleSubmit}>
+            <form className="form-container"onSubmit={handleSubmit}>
                 <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Title"/>
                 <textarea value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Description"/>
                 <input value={price} onChange={(e) => setPrice(e.target.value)} onBlur={handlePriceBlur} placeholder="Price"/>
                 {priceError && <p className="error-message">{priceError}</p>}
                 <input value={tags} onChange={(e) => setTags(e.target.value)} placeholder="Tags (comma-separated)"/>
-                <label>
+                <label className="checkbox-field">
                     <input type="checkbox" checked={commissionOpen} onChange={(e) => setCommissionOpen(e.target.checked)} />
-                    Open for Commissions
+                    <span>Open for Commissions</span>
                 </label>
                 <input type="file" accept="image/*" onChange={(e) => setSelectedFile(e.target.files ? e.target.files[0] : null)} />
-                <button type="submit" disabled={isUploading}>
-                    Upload Artwork
+                <button type="submit" className="btn-primary" disabled={isUploading}>
+                    {isUploading ? "Uploading..." : "Upload Artwork"}
                 </button>
                 {error && <p className="error-message">{error}</p>}
             </form>

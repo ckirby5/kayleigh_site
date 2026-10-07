@@ -73,15 +73,15 @@ export default function Commission() {
 
     return (
         <div>
-            <form onSubmit={handleSubmit}>
+            <form className="form-container" onSubmit={handleSubmit}>
                 <input value={customerName} onChange={(e) => setCustomerName(e.target.value)} placeholder="Name"/>
                 <input value={customerEmail} onChange={(e) => setCustomerEmail(e.target.value)} placeholder="Email"/>
                 <textarea value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Description"/>
                 <input type="file" accept="image/*" onChange={(e) => setSelectedFile(e.target.files ? e.target.files[0] : null)} />
-                <button type="submit" disabled={isSubmitting}>
+                <button className="btn-primary" type="submit" disabled={isSubmitting}>
                     Submit Commission
                 </button>
-                {error && <p style={{ color: "red" }}>{error}</p>}
+                {error && <p className="error-message">{error}</p>}
                 {success && <p style={{ color: "green" }}>Commission submitted successfully!</p>}
             </form>
         </div>
