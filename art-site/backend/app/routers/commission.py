@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlmodel import Session, select
 from app.db import get_session
 from app.models import CommissionRequest
-from app.schemas import CommissionRequestCreate, CommissionRequestStatusUpdate
+from app.schemas import CommissionRequestCreate, CommissionRequestUpdate
 from app.dependencies import require_admin
 
 router = APIRouter(prefix="/api/commissions", tags=["commissions"])
@@ -32,12 +32,15 @@ def create_commission(commission: CommissionRequestCreate, session: Session = De
     return db_commission
 
 @router.patch("/{commission_id}")
-def update_commission_status(commission_id: int, status_update: CommissionRequestStatusUpdate, session: Session = Depends(get_session), _: bool = Depends(require_admin)):
+def update_commission(commission_id: int, status_update: CommissionRequestUpdate, session: Session = Depends(get_session), _: bool = Depends(require_admin)):
     # Logic to update the status of an existing commission request in the database
     db_commission = session.get(CommissionRequest, commission_id)
     if not db_commission:
         raise HTTPException(status_code=404, detail="Commission request not found")
-    db_commission.status = status_update.status
+    for key, value in status_update.model_dump(exclude_unset=True).items():
+        if value is None and key in ("status", "commission_type"):
+            continue
+        setattr(db_commission, key, value)
     session.commit()
     session.refresh(db_commission)
     return db_commission
