@@ -154,3 +154,41 @@ input[type="file"]::file-selector-button {
     padding: 10px 16px;
     font-size: 1rem;
 }
+
+.success-message {
+    color: var(--color-primary);
+}
+
+.field-hint {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.field > span {
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+}
+
+.form-container select {
+    width: 100%;
+    box-sizing: border-box;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    border: 1px solid var(--color-secondary);
+    border-radius: 4px;
+    padding: 8px;
+    font-family: var(--font-body);
+}
+
+.back-link {
+    color: var(--color-primary);
+    text-decoration: none;
+    margin-bottom: 16px;
+}

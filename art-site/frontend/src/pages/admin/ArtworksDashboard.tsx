@@ -40,6 +40,7 @@ export default function ArtworksDashboard() {
 
     return (
         <div className="artworks-container">
+            <Link className="back-link"to="/admin">← Back to admin</Link>
             <Link to="/admin/upload" className="add-artwork-link">Add New Artwork</Link>
             {artworks.map(a => (
                 <ArtworkRow key={a.id} artwork={a} onDeleted={deleteArtwork} onUpdated={replaceArtwork} />
