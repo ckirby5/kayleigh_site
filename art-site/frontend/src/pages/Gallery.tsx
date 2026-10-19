@@ -13,7 +13,7 @@ export default function Gallery() {
       .finally(() => setLoading(false));
   }, []);
 
-  if (loading) return <p>Loading gallery…</p>;
+  if (loading) return <p>Loading gallery…</p>; 
 
   return (
     <main>
