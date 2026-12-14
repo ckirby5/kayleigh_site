@@ -12,6 +12,7 @@ import Layout from "./Layout";
 import CommissionsDashboard from "./pages/admin/CommissionsDashboard";
 import AdminLanding from "./pages/admin/AdminLanding";
 import ArtworksDashboard from "./pages/admin/ArtworksDashboard";
+import Unavailable from "./pages/Unavailable";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
@@ -19,9 +20,9 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
       <Routes>
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />
-          <Route path="/gallery" element={<Gallery />} />
+          <Route path="/gallery" element={<Unavailable name="Gallery" />} />
           <Route path="/login" element={<Login />} />
-          <Route path="/commission" element={<Commission />} />
+          <Route path="/commission" element={<Unavailable name="Commission" />} />
           <Route element={<RequireAuth />}>
             <Route path="/admin" element={<AdminLanding />} />
             <Route path="/admin/upload" element={<UploadArtwork />} />

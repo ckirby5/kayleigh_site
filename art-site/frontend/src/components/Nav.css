@@ -16,3 +16,8 @@
 .nav-link:hover {
   color: var(--color-primary);
 }
+
+.nav-link-disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
